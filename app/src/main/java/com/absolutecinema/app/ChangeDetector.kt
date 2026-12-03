@@ -8,7 +8,12 @@ data class CinemaShow(
     val time: String,
     val platform: String,
     val bookingUrl: String,
-    val availableSeats: Set<String>? = null
+    val availableSeats: Set<String>? = null,
+    val bookable: Boolean? = null,
+    val eventCode: String = "",
+    val venueCode: String = "",
+    val sessionId: String = "",
+    val availabilityStatus: String = ""
 )
 
 data class CinemaChange(
@@ -22,7 +27,9 @@ class ChangeDetector {
     private var previous: Map<String, CinemaShow>? = null
 
     @Synchronized
-    fun update(shows: List<CinemaShow>): List<CinemaChange> {
+    fun update(
+        shows: List<CinemaShow>
+    ): List<CinemaChange> {
 
         val current = shows.associateBy {
             "${it.platform}:${it.id}"
@@ -40,10 +47,20 @@ class ChangeDetector {
             val oldShow = old[key]
 
             if (oldShow == null) {
+
                 changes.add(
                     CinemaChange("NEW_SHOW", show)
                 )
+
                 continue
+            }
+
+            if (oldShow.bookable == false &&
+                show.bookable == true) {
+
+                changes.add(
+                    CinemaChange("SHOW_REOPENED", show)
+                )
             }
 
             val before = oldShow.availableSeats
@@ -54,6 +71,7 @@ class ChangeDetector {
                 val released = after - before
 
                 if (released.isNotEmpty()) {
+
                     changes.add(
                         CinemaChange(
                             "SEATS_AVAILABLE",
