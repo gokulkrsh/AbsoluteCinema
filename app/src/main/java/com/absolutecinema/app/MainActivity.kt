@@ -112,6 +112,19 @@ class MainActivity : Activity() {
 
         layout.addView(startButton)
         layout.addView(stopButton)
+        val browserButton = Button(this).apply {
+            text = "Open BookMyShow"
+            setOnClickListener {
+                startActivity(
+                    Intent(
+                        this@MainActivity,
+                        BMSBrowserActivity::class.java
+                    )
+                )
+            }
+        }
+
+        layout.addView(browserButton)
         setContentView(layout)
     }
 
