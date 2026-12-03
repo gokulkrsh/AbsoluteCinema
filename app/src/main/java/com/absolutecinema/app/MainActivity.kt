@@ -92,6 +92,26 @@ class MainActivity : Activity() {
         layout.addView(showButton)
         layout.addView(seatButton)
         layout.addView(delayedButton)
+        val startButton = Button(this).apply {
+            text = "Start Background Test"
+            setOnClickListener {
+                startForegroundService(
+                    Intent(this@MainActivity, MonitoringService::class.java)
+                )
+            }
+        }
+
+        val stopButton = Button(this).apply {
+            text = "Stop Monitoring"
+            setOnClickListener {
+                stopService(
+                    Intent(this@MainActivity, MonitoringService::class.java)
+                )
+            }
+        }
+
+        layout.addView(startButton)
+        layout.addView(stopButton)
         setContentView(layout)
     }
 
