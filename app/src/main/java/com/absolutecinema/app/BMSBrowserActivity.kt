@@ -62,7 +62,19 @@ class BMSBrowserActivity : Activity() {
             setOnClickListener { finish() }
         }
 
+        val checkButton = Button(this).apply {
+            text = "Check Showtimes"
+            setOnClickListener {
+                BMSPageChecker.check(
+                    this@BMSBrowserActivity,
+                    browser,
+                    status
+                )
+            }
+        }
+
         layout.addView(status)
+        layout.addView(checkButton)
         layout.addView(backButton)
 
         layout.addView(
