@@ -125,6 +125,19 @@ class MainActivity : Activity() {
         }
 
         layout.addView(browserButton)
+        val watchlistButton = Button(this).apply {
+            text = "My Cinema Watchlist"
+            setOnClickListener {
+                startActivity(
+                    Intent(
+                        this@MainActivity,
+                        WatchlistActivity::class.java
+                    )
+                )
+            }
+        }
+
+        layout.addView(watchlistButton)
         setContentView(layout)
     }
 

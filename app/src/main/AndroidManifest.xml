@@ -27,5 +27,8 @@
     <activity
             android:name=".BMSBrowserActivity"
             android:exported="false" />
-        </application>
+        <activity
+            android:name=".WatchlistActivity"
+            android:exported="false" />
+    </application>
 </manifest>

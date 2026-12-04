@@ -76,7 +76,10 @@ class BMSBrowserActivity : Activity() {
 
         setContentView(layout)
 
-        browser.loadUrl("https://in.bookmyshow.com/")
+        browser.loadUrl(
+        intent.getStringExtra("booking_url")
+            ?: "https://in.bookmyshow.com/"
+    )
     }
 
     override fun onDestroy() {
